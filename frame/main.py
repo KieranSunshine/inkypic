@@ -14,7 +14,7 @@ img = Image.open(random.choice(files)).convert("RGB")
 img = ImageOps.fit(img, display.resolution)
 
 display.set_image(img)
-display.show
+display.show()
 
 
 # img = ImageOps.
