@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local dev data (photos, config, uploads)
+dev-data/
+
+# Environment/secrets
+.env
+.env.*
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Build and packaging artefacts
+*.egg-info/
+build/
+dist/
+
+# Preview and log files
+*.log
+frame-preview.png

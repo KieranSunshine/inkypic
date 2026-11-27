@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR=/opt/frame
+DATA_DIR=/var/lib/frame
+REPO_URL="https://github.com/KieranSunshine/inkypic.git"
+
+[ "$EUID" -eq 0 ] || { echo "Run with sudo"; exit 1; }
+
+apt-get update
+apt-get install -y git python3-venv python3-dev
+
+raspi-config nonint do_spi 0
+raspi-config nonint do_i2c 0
+
+id frame &>/dev/null || useradd --system --home "$DATA_DIR" --shell /usr/sbin/nologin frame
+usermod -aG spi,i2c,gpio frame
+
+if [ -d "$APP_DIR/.git" ]; then
+  git -C "$APP_DIR" pull --ff-only
+else
+  git clone "$REPO_URL" "$APP_DIR"
+fi
+
+python3 -m venv --system-site-packages "$APP_DIR/.venv"
+"$APP_DIR/.venv.bin/pip" install --upgrade pip
+"$APP_DIR/.venv.bin/pip" install -r "$APP_DIR/requirements-pi.txt"
+
+mkdir -p "$DATA_DIR/photos"
+chown -R frame:frame "$DATA_DIR"
+
+echo "Done."
