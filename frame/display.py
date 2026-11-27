@@ -8,7 +8,7 @@ def get_display():
     if os.environ.get("FRAME_MOCK"):
         return MockDisplay()
 
-    from inky.auto import auto
+    from inky.auto import auto # type: ignore
     return auto()
 
 

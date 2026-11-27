@@ -7,11 +7,14 @@ logging.basicConfig(level=logging.INFO)
 
 display = get_display()
 
+BORDER_COLOR = (255, 255, 255)
+
 PHOTOS = Path("./photos")
 files = list(PHOTOS.glob("*.jpeg"))
 
-img = Image.open(random.choice(files)).convert("RGB")
-img = ImageOps.fit(img, display.resolution)
+img = Image.open(random.choice(files))
+img = ImageOps.exif_transpose(img).convert("RGB")
+img = ImageOps.pad(img, display.resolution, color=BORDER_COLOR)
 
 display.set_image(img)
 display.show()
