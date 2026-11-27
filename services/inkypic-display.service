@@ -6,12 +6,12 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-User=frame
-Group=frame
-WorkingDirectory=/opt/frame
-Environment=FRAME_DATA=/var/lib/frame
+User=inkypic
+Group=inkypic
+WorkingDirectory=/opt/inkypic
+Environment=FRAME_DATA=/var/lib/inkypic
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/opt/frame/.venv/bin/python -m frame.main
+ExecStart=/opt/inkypic/.venv/bin/python -m frame.main
 Restart=on-failure
 RestartSec=30
 
