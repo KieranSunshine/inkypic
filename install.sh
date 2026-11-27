@@ -28,8 +28,8 @@ else
 fi
 
 python3 -m venv --system-site-packages "$APP_DIR/.venv"
-"$APP_DIR/.venv.bin/pip" install --upgrade pip
-"$APP_DIR/.venv.bin/pip" install -r "$APP_DIR/requirements-pi.txt"
+"$APP_DIR/.venv/bin/pip" install --upgrade pip
+"$APP_DIR/.venv/bin/pip" install -r "$APP_DIR/requirements-pi.txt"
 
 mkdir -p "$DATA_DIR/photos"
 chown -R frame:frame "$DATA_DIR"
