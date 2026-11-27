@@ -34,4 +34,8 @@ python3 -m venv "$APP_DIR/.venv"
 mkdir -p "$DATA_DIR/photos"
 chown -R frame:frame "$DATA_DIR"
 
+cp "$APP_DIR"/services/*.service /etc/systemd/system
+systemctl daemon-reload
+systemctl enable --now frame.service
+
 echo "Done."

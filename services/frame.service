@@ -1,0 +1,19 @@
+[Unit]
+Description=E-Ink picture frame display loop
+After=multi-user.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=frame
+Group=frame
+WorkingDirectory=/opt/frame
+Environment=FRAME_DATA=/var/lib/frame
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/frame/.venv/bin/python -m frame.main
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
