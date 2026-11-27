@@ -4,9 +4,9 @@ from pathlib import Path
 from PIL import ImageOps, Image
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-log = logging.getLogger("frame")
+log = logging.getLogger("inkypic-display")
 
-DATA = Path(os.environ.get("FRAME_DATA", "/var/lib/frame"))
+DATA = Path(os.environ.get("FRAME_DATA", "/var/lib/inkypic"))
 PHOTOS = DATA / "photos"
 EXTENSIONS = { ".jpg", ".jpeg", ".png"}
 BORDER_COLOR = (255, 255, 255)
@@ -33,7 +33,7 @@ def main():
             try:
                 log.info("Showing %s", path.name)
                 img = prepare_image(path, display.resolution)
-                display.set_image(img)
+                display.set_image(img, saturation=0.6)
                 display.show()
                 log.info("Refresh done")
             except Exception:
