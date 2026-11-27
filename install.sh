@@ -13,6 +13,11 @@ apt-get install -y git python3-venv python3-dev
 raspi-config nonint do_spi 0
 raspi-config nonint do_i2c 0
 
+CONFIG=/boot/firmware/config.txt
+if ! grep -q '^dtoverlay=spi0-0cs' "$CONFIG"; then
+  echo 'dtoverlay=spi0-0cs' >> "$CONFIG"
+fi
+
 id frame &>/dev/null || useradd --system --home "$DATA_DIR" --shell /usr/sbin/nologin frame
 usermod -aG spi,i2c,gpio frame
 
