@@ -9,6 +9,8 @@ Type=simple
 User=inkypic
 Group=inkypic
 WorkingDirectory=/opt/inkypic
+RuntimeDirectory=inkypic-display
+Environment=LG_WD=/run/inkypic-display
 Environment=FRAME_DATA=/var/lib/inkypic
 Environment=PYTHONUNBUFFERED=1
 ExecStart=/opt/inkypic/.venv/bin/python -m frame.main
