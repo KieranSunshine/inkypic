@@ -18,7 +18,7 @@ if ! grep -q '^dtoverlay=spi0-0cs' "$CONFIG"; then
   echo 'dtoverlay=spi0-0cs' >> "$CONFIG"
 fi
 
-id frame &>/dev/null || useradd --system --home "$DATA_DIR" --shell /usr/sbin/nologin inkypic
+id inkypic &>/dev/null || useradd --system --home "$DATA_DIR" --shell /usr/sbin/nologin inkypic
 usermod -aG spi,i2c,gpio inkypic
 
 if [ -d "$APP_DIR/.git" ]; then
