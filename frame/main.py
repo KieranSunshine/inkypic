@@ -40,14 +40,14 @@ def main():
 
         # Let A trigger a new photo - it may be the same photo
         if "A" in buttons.depressed():
-            last_draw = None;
+            last_draw = None
 
         if not has_interval_elapsed(last_draw):
             continue
         
         path = pick_photo()
         if path is None:
-            log.warning("No photos in %s", path.name)
+            log.warning("No photos in %s", path)
         else:
             try:
                 log.info("Showing %s", path.name)

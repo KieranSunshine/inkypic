@@ -9,10 +9,10 @@ def get_buttons():
 class ButtonManager:
     def __init__(self):
         self.buttons = {
-            "A": Button(5),
-            "B": Button(6),
-            "C": Button(16),
-            "D": Button(24),
+            "A": Button(pin=5, pull_up=True),
+            "B": Button(pin=6, pull_up=True),
+            "C": Button(pin=16, pull_up=True),
+            "D": Button(pin=24, pull_up=True),
         }
 
     def depressed(self):
